@@ -1,0 +1,30 @@
+<nav id="sidebar" class="col-md-3 col-lg-2 d-md-block bg-dark sidebar collapse">
+    <div class="position-sticky pt-3">
+        <div class="text-center mb-4">
+            <i class="fas fa-database fa-2x text-info"></i>
+            <h5 class="mt-2 text-light">DB Admin</h5>
+        </div>
+        <ul class="nav flex-column">
+            <li class="nav-item">
+                <a class="nav-link text-white" href="{{ url_for('dashboard') }}">
+                    <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                </a>
+            </li>
+            <li class="nav-item">
+                <span class="nav-link text-white-50 fw-bold">Tables</span>
+            </li>
+            {% for table in sidebar_tables %}
+            <li class="nav-item">
+                <a class="nav-link text-white-50" href="{{ url_for('table_view', table_name=table) }}">
+                    <i class="fas fa-table me-2"></i>{{ table }}
+                </a>
+            </li>
+            {% endfor %}
+            {% if not sidebar_tables %}
+            <li class="nav-item">
+                <span class="nav-link text-muted">No tables found</span>
+            </li>
+            {% endif %}
+        </ul>
+    </div>
+</nav>
